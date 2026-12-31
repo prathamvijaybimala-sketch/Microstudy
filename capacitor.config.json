@@ -1,0 +1,6 @@
+{
+ "appId":"app.microrecall.study",
+ "appName":"MicroRecall",
+ "webDir":"www",
+ "android":{"adjustMarginsForEdgeToEdge":"force","allowMixedContent":false}
+}

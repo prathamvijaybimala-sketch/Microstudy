@@ -1,5 +1,6 @@
 # MicroRecall study app checklist
 
+**Working edition** · 40 additions, 24 exam notes and 25 short notes. All 60 ranked groups have a related reading entry. Unchecked audit items require individual subquestion and page-level review.
 The student reads their own scans first. Each study session should start with what the student still needs for a written exam. Keep recall practice separate from the notes.
 
 [Study flow](#study-flow) · [Exam audit](#exam-audit) · [Textbook audit](#textbook-audit) · [Release](#release)
@@ -19,9 +20,9 @@ The student reads their own scans first. Each study session should start with wh
 
 ### 1. Added information on topics already studied
 
-- [ ] Put **Added information** inside the existing topic. Start with the missing exam point, show the precise answer and give the source page. Leave material already covered available as a link.
+- [x] Put **Added information** inside the existing topic. Start with the missing exam point, show the precise answer and give the source page. Leave material already covered available as a link.
 - [ ] Include missing classifications, comparisons, exceptions, diagram labels and frequently omitted subparts. Put lower-priority extras in a separate expandable block.
-- [ ] Use cholera as the first test. Scans 216–219 cover the toxin mechanism and already name some groups on 219. Supply the complete Gardner–Venkatraman hierarchy, clarify serogroup versus biotype versus serotype, distinguish El Tor, cholera toxin and ETEC heat-labile toxin (LT), and check halophilic vibrios and prevention. Use chapter 42, printed pages 410–418, and guide page 9. Do not assume what “L toxin” means.
+- [x] Use cholera as the first test. Scans 216–219 cover the toxin mechanism and already name some groups on 219. Supply the complete Gardner–Venkatraman hierarchy, clarify serogroup versus biotype versus serotype, distinguish El Tor, cholera toxin and ETEC heat-labile toxin (LT), and check halophilic vibrios and prevention. Use chapter 42, printed pages 410–418, and guide page 9. Do not assume what “L toxin” means.
 - [ ] Confirm a search for cholera opens its existing module and reveals the extra points before the quiz.
 
 ### 2. Detailed notes for missing exam topics
@@ -29,7 +30,7 @@ The student reads their own scans first. Each study session should start with wh
 - [ ] Put missing long answers and recurring questions at the front of the study queue. Weigh marks as well as frequency. Keep even a one-off 15-mark question visible.
 - [ ] Write standalone, condensed teaching notes in original wording. Include a recognition clue, definition, classification, cause and transmission, underlying disease process, clinical course, relevant diagnostic interpretation, differentials, complications, management principles and prevention where relevant.
 - [ ] Add a comparison table or labelled diagram when it materially helps. Show what belongs in a 5-mark short note and how to expand it into a 15-mark answer when relevant. Include a compact model answer.
-- [ ] Start with leptospirosis. Check chapter 32, printed pages 319–322, and guide page 8. Cover both 15-mark case patterns, exposure clues, clinical phases, severe disease, interpretation of evidence by illness stage, complications and prevention.
+- [x] Start with leptospirosis. Check chapter 32, printed pages 319–322, and guide page 8. Cover both 15-mark case patterns, exposure clues, clinical phases, severe disease, interpretation of evidence by illness stage, complications and prevention.
 - [ ] Check each detailed lesson can be read independently without opening the textbook.
 
 ### 3. Short notes for lower-priority gaps
@@ -41,9 +42,9 @@ The student reads their own scans first. Each study session should start with wh
 
 ### Revision and practice
 
-- [ ] Make the first screen prioritise missing exam material. Offer unit and topic search plus filters for added information, detailed notes, short notes and completed work.
+- [x] Make the first screen prioritise missing exam material. Offer unit and topic search plus filters for added information, detailed notes, short notes and completed work.
 - [ ] Keep the original page reader one tap away. Label scan numbers and textbook page references separately.
-- [ ] Separate “read my notes” from “studied the additions” and “recalled correctly”. Preserve existing bookmarks, quiz history, due dates and reading position.
+- [x] Separate “read my notes” from “studied the additions” and “recalled correctly”. Preserve existing bookmarks, quiz history, due dates and reading position.
 - [ ] Add short and long written prompts, clinical cases, classifications and diagram recall. Hide model answers and marking points until the student attempts recall.
 - [ ] Link each missed point back to its notes. Add MCQs with explanations and spaced cards only for distinct recall targets. Remove duplicates. Keep quick sessions manageable.
 - [ ] Add a review queue for missed questions, difficult cards and unfinished exam gaps. Test mixed practice, search, bookmarks, resume, export and restore.
