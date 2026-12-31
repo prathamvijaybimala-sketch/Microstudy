@@ -1,0 +1,53 @@
+name: Build MicroRecall APK
+on:
+  push:
+    branches: [main]
+    paths: ['www/**', 'package*.json', 'capacitor.config.json', 'scripts/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run android
+      - name: Verify APK
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk MicroRecall.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify MicroRecall.apk
+          unzip -tq MicroRecall.apk
+          unzip -p MicroRecall.apk assets/public/data.js | cmp - www/data.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MicroRecall-Android
+          path: MicroRecall.apk
+          if-no-files-found: error
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: apk
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: MicroRecall-Android
+      - name: Provide a direct Android download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "android-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT" MicroRecall.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "MicroRecall for Android · build $GITHUB_RUN_NUMBER" --notes "Personal study build, debug signed. Export progress before replacing an earlier installation. Source scans stay private and can be imported locally."
