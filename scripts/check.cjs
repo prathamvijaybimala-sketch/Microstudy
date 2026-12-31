@@ -1,3 +1,4 @@
+// Smoke-test the bundled study screens before assembling Android.
 const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs')
 const read=name=>fs.readFileSync('www/'+name,'utf8')
 const els=new Map()
