@@ -1,0 +1,11 @@
+node_modules/
+android/
+www/p/
+*.pdf
+*.zip
+*.jks
+*.keystore
+*.apk
+*.aab
+*.env
+MicroRecall-progress*.json
