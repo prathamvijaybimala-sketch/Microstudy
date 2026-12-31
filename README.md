@@ -1,5 +1,7 @@
 # MicroRecall
 
+Open **Add to my notes** for 40 exam additions, **Exam topics** for 27 standalone answers and **Quick sweep** for 78 lower-priority readings. **Past papers** filters the 60 groups by marks. **Syllabus** follows 81 chapters and ten annexures.
+
 After reading your notes, choose **Exam notes** for a longer answer, **Added information** for missing points in an existing lesson, or **Short notes** for a quick comparison. Search includes clinical clues. Mark reading and recall separately. The guide numbers refer to topic groups and printed textbook references identify related reading. These are selective educational summaries. Clinical guidance can change.
 
 ## Android
@@ -13,3 +15,9 @@ All written notes, quizzes and cards are bundled. To add the scans, open **My no
 Use Node 22, Java 21, Android SDK 35 and a Linux or macOS shell. Run `npm install`, `npm test`, then `npm run android`. The last command creates or syncs the native Capacitor project and assembles the debug APK under `android/app/build/outputs/apk/debug/`. CI verifies the signature and bundled data before publishing. The www directory is also usable on an HTTPS static host.
 
 [Content and release checklist](TODO.md) · [Lucide licence](www/lucide-license.txt)
+
+## Efficient revision
+
+Start with **Priority pass**. It includes 25 frequent or high-mark topics. Attempt the opening question from memory, expand the note if needed and record your recall. Use **Written practice** for six original sets with 30 self-marked points each. Incorrect topics return to review. Answer drafts stay on your device and are included in your progress export. A practice score is specific to these questions and is not a university result.
+
+[See the topic and reference map](COVERAGE.md)

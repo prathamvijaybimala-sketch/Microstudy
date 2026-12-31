@@ -65,7 +65,7 @@ if(api&&api.isNativePlatform()){
  const App=plugin('App'),Files=plugin('Filesystem'),Share=plugin('Share')
  App.addListener('backButton',()=>{
   if(modal.open)modal.close()
-  else if(main.querySelector('.studytext'))fromTopic?lesson(fromTopic):listGaps()
+  else if(main.querySelector('.studytext'))mapOrigin?mapBack():fromTopic?lesson(fromTopic):listGaps()
   else if(main.querySelector('.gapPanel'))App.minimizeApp()
   else home()
  })
