@@ -4,16 +4,26 @@ const read=name=>fs.readFileSync('www/'+name,'utf8')
 const els=new Map()
 const el=key=>{if(!els.has(key))els.set(key,{innerHTML:'',style:{},close(){this.open=false},showModal(){this.open=true},scrollIntoView(){},getBoundingClientRect(){return {top:90}},focus(){}});return els.get(key)}
 const ctx={confirm:()=>true,clearTimeout(){},setTimeout(){},window:{scrollTo(){}},document:{querySelector:el,addEventListener(){},querySelectorAll:()=>[]},localStorage:{getItem(){return null},setItem(){}},assert,console}
-for(let file of ['icons.js','data.js','revision.js','bridge.js','atlas.js','papers.js','app.js']) vm.runInNewContext(read(file),ctx,{filename:file})
+for(let file of ['icons.js','data.js','revision.js','notebook.js','bridge.js','atlas.js','papers.js','app.js']) vm.runInNewContext(read(file),ctx,{filename:file})
 vm.runInNewContext(`
 assert.equal(data.length,128);assert.equal(all.length,256)
 assert.equal(new Set(groups.flatMap(g=>g.rank)).size,60)
 assert.equal(new Set(groups.map(x=>x.key)).size,groups.length)
+assert.equal(Object.keys(notebookData).length,groups.length)
 for(const g of groups){
  assert(g.title&&g.prompt&&g.check&&g.pages&&g.lane&&g.u<titles.length,g.key)
  assert(g.body.every(a=>a.length===2&&a.every(Boolean)),g.key)
  assert(g.linked.every(n=>get(n)),g.key)
  openGap(g.key);assert(main.innerHTML.includes(g.title))
+ const sheet=notebookData[g.key]
+ assert(sheet.length>=3&&sheet[0],g.key)
+ assert(sheet.slice(1).every(([h,refs,ps])=>h&&ps.length&&refs.every(id=>notePage(id)>0)),g.key)
+ assert(sheet.slice(1).some(([h,refs])=>refs.length),g.key)
+ for(const fragment of ['<summary>Detailed notes','<summary>Summary','class="sequence"',g.body[0][0]])assert(main.innerHTML.includes(fragment),g.key)
+ if(window.bookLines){
+  assert(main.innerHTML.includes('Book lines only'))
+  for(const id of sheet.slice(1).flatMap(row=>row[1]))assert(window.bookLines[id]&&main.innerHTML.includes(noteEscape(window.bookLines[id])),id)
+ }
 }
 for(const t of data){
  assert(t.pages.every(n=>n>0&&n<=410))
@@ -23,6 +33,8 @@ for(const t of data){
 }
 for(let n=1;n<=410;n++){reader(n);assert(modal.innerHTML.includes('data-page="'+n+'"'))}
 assert.equal(groups.length,145)
+assert(findGaps('Hikojima').some(g=>g.key==='a04'))
+assert.equal(noteEscape('<x&y>'),'&lt;x&amp;y&gt;')
 assert.equal(chapters.length,97)
 assert.equal(new Set(chapters.map(c=>c.n.split('.')[0])).size,91)
 assert.equal(rankNames.length,60)

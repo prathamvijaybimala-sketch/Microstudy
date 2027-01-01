@@ -4,6 +4,12 @@ Open **Add to my notes** for 40 exam additions, **Exam topics** for 27 standalon
 
 After reading your notes, choose **Exam notes** for a longer answer, **Added information** for missing points in an existing lesson, or **Short notes** for a quick comparison. Search includes clinical clues. Mark reading and recall separately. The guide numbers refer to topic groups and printed textbook references identify related reading. These are selective educational summaries. Clinical guidance can change.
 
+## Detailed notes and Summary
+
+Each of the 145 entries has a **Detailed notes** sheet with numbered points, section headings, flowcharts and printed textbook references. **Summary** keeps the earlier text. Search covers the new sheets, and the revision schedule and progress keys are unchanged.
+
+The repository and public APK include original study outlines and diagrams. A personal offline build can also bundle scans and selected textbook extracts. In that build, printed page tags identify excerpts and **Book lines only** hides the added study points and diagrams. Keep private material outside this repository. The textbook edition is for exam revision. Check current clinical guidance separately.
+
 ## Android
 
 Open [the newest APK](https://github.com/prathamvijaybimala-sketch/Microstudy/releases/latest/download/MicroRecall.apk) after a successful release. Download it on Android and open the file. If asked, allow installation for your browser or file manager only while installing a build you trust. This personal build uses debug signing. A new build may require uninstalling the previous copy. First use **Progress → Export**, save the JSON outside the app, then import it after reinstalling.
